@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Douyin Saver</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101018;
+  color: white;
+}
+header {
+  text-align: center;
+  padding: 28px 10px;
+  background: #191522;
+}
+header h1 {
+  color: #b58aff;
+  font-size: 30px;
+}
+header p {
+  color: #aaa;
+}
+.container {
+  max-width: 500px;
+  margin: 55px auto;
+  padding: 20px;
+}
+.card {
+  background: #201c2b;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+}
+input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #777;
+  background: #302b3b;
+  color: white;
+  font-size: 15px;
+  margin: 20px 0;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #a77bff;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+#message {
+  margin-top: 18px;
+  color: #d4baff;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  color: #888;
+  margin-top: 60px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Douyin Saver</h1>
+  <p>Douyin Video Downloader</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Download Douyin Video</h2>
+    <p>Paste your Douyin video link below</p>
+
+    <input
+      type="url"
+      id="videoLink"
+      placeholder="Paste Douyin video link..."
+    >
+
+    <button onclick="processLink()">
+      Get Video
+    </button>
+
+    <div id="message"></div>
+  </div>
+</div>
+
+<footer>
+  Douyin Saver © 2026
+</footer>
+
+<script>
+function processLink() {
+  const link = document.getElementById("videoLink").value.trim();
+  const message = document.getElementById("message");
+
+  if (!link) {
+    message.textContent = "Please paste a video link.";
+    return;
+  }
+
+  try {
+    const url = new URL(link);
+
+    if (
+      url.protocol !== "https:" ||
+      !(
+        url.hostname === "douyin.com" ||
+        url.hostname.endsWith(".douyin.com")
+      )
+    ) {
+      message.textContent = "Please enter a valid Douyin link.";
+      return;
+    }
+
+    message.innerHTML = "Link accepted! Download service will be connected in the next step.";
+  } catch (e) {
+    message.textContent = "Invalid link. Please try again.";
+  }
+}
+</script>
+
+</body>
+</html>
